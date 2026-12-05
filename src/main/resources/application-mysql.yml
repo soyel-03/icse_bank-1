@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/icse_bank_2027?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:icsebank}
+    password: ${DB_PASSWORD:icsebank_secure_pass}
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect

@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: icse-bank-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: icse_bank_2027
+      MYSQL_USER: icsebank
+      MYSQL_PASSWORD: icsebank_secure_pass
+      MYSQL_ROOT_PASSWORD: root_secure_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: icse-bank-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_URL: jdbc:mysql://mysql:3306/icse_bank_2027?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      DB_USERNAME: icsebank
+      DB_PASSWORD: icsebank_secure_pass
+      JWT_SECRET: ${JWT_SECRET:-ICSE_BANK_2027_DOCKER_JWT_SECRET_KEY_MUST_BE_AT_LEAST_64_BYTES_LONG}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    volumes:
+      - app_storage:/app/storage
+
+volumes:
+  mysql_data:
+  app_storage:

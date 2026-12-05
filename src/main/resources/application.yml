@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: icse-bank-platform
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  jwt:
+    secret: ${JWT_SECRET:ICSE_BANK_2027_DEV_ONLY_SECRET_KEY_AT_LEAST_64_CHARACTERS_LONG_9876543210}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:ICSE BANK 2027 <no-reply@icsebank.edu>}
+  storage:
+    base-dir: ${STORAGE_BASE_DIR:./storage}
