@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://icse-bank-2027-api.onrender.com/api/$1"
+      "destination": "https://icse-bank-1.onrender.com/api/$1"
     },
     {
       "source": "/((?!css/|js/|api/|.*\\..*).*)",
